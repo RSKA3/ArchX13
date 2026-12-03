@@ -21,4 +21,6 @@ fi
 # Add custom scripts to source
 export PATH="$HOME/ArchX13/scripts:$PATH"
 
-alias l='ls -l'
+alias l='lsd -l'
+
+eval "$(starship init bash)"

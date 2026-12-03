@@ -117,31 +117,21 @@ The alternative would be to use **rclone bisync** on a timer, which may be the s
 
 ### Swap
 
-I've chosen **ZRAM** because it's fast, simple and I don't need hibernation. 
+I use **Zswap** with a 8GB swap file on my main filesystem.
 
-Will probably [eventually](https://chrisdown.name/2026/03/24/zswap-vs-zram-when-to-use-what.htmlöf) need to move over to zswap.
-
-I have used **zram-generator** to set up a device with 8 GiB or **half of my RAM**.
-
-#### Configuration File
-`/etc/systemd/zram-generator.conf`
-
-```ini
-[zram0]
-zram-size = min(8192, ram / 2)
-```
+I've chosen Zswap over ZRAM because it can more intelligently tier cold data to the disk.
 
 ---
 
 ### Booting & Security
 
-**GRUB2** is the bootloader.
+**systemd-boot** is the bootloader.
 
 TPM2 and Secure boot are both enabled and the UEFI settings are password protected.
 
-#### GRUB2
+#### systemd-boot
 
-GRUB has been initialised with the flags:
+systemd-boot has been initialised with the flags:
 
 TODO
 
@@ -158,17 +148,15 @@ Both GRUB and the kernel have been signed:
 
 ### Firmware
 
-linux linux-firmware
+linux linux-firmware amd-ucode
 
 #### Thinkpad
 
-sof-firmware intel-ucode intel-media-driver vulkan-intel
+sof-firmware
 
 #### PC
 
 Since NVIDIA doesn't support open source drivers the package nvidia-580xx-utils has been downloaded though the AUR.
-
-amd-ucode
 
 ### Services
 
@@ -182,15 +170,13 @@ wireplumber
 
 pipewire pipewire-pulse pipewire-audio pipewire-jack pipewire-alsa
 
-gstreamer which requires the packages: `gst-libav gst-plugins-bad gst-plugins-ugly`
-
 ### Networking
 
 **NetworkManager** is being used with **iwd** as the backend.
 
 **systemd-resolved** is being used as the DNS-resolver.
 
-A network firewall has been set up by enabling the **firewalld system service**.
+The firewall is set up with **ufw**.
 
 #### eduroam
 
@@ -429,16 +415,6 @@ Music player.
 
 ---
 
-#### Logs
-
-System event log viewer.
-
-| Attribute | Details |
-| :--- | :--- |
-| **Source** | `Extra/gnome-logs` |
-
----
-
 #### SpeedCrunch
 
 Calculator
@@ -655,6 +631,16 @@ To configure xremap it requires the user to:
 
 ---
 
+#### OpenCode
+
+Terminal AI TUI tool.
+
+| Attribute | Details |
+| :--- | :--- |
+| **Source** | `Extra/opencode` |
+
+---
+
 
 #### GHGrab
 
@@ -663,35 +649,6 @@ Github Grab, select files to pull from repo.
 | Attribute | Details |
 | :--- | :--- |
 | **Source** | `AUR/ghgrab-bin` |
-
----
-
-#### yt-dlp
-
-Audio / Video downloader for YouTube.
-
-| Attribute | Details |
-| :--- | :--- |
-| **Source** | `Extra/yt-dlp` |
-
-I often downlaod music with these flags:
-´´´
-yt-dlp -x --audio-format mp3 --embed-metadata \
-  --parse-metadata "playlist_title:%(album)s" \
-  --parse-metadata "playlist_index:%(track_number)s" \
-  -o "%(playlist_title)s/%(playlist_index)02d - %(title)s.%(ext)s" \
-  --cookies-from-browser "chromium:$HOME/.config/net.imput.helium"
-´´´
-
----
-
-#### beets
-
-Music tagger & library organizer.
-
-| Attribute | Details |
-| :--- | :--- |
-| **Source** | `Extra/beets` |
 
 ---
 
@@ -714,16 +671,6 @@ Git TUI.
 | **Source** | `Extra/lazygit` |
 
 ---
-
-
-### Web apps
-
-A selection of web apps created with helium browser.
-
-* Spotify
-* Youtube
-* Gemini
-* Moodist
 
 ## Shortcuts
 
