@@ -40,7 +40,8 @@ layout {
 	    proportion 0.66667
 	}
 	default-column-width { proportion 0.5; }
-
+	
+	//  Make this into a gradient with noctalia template
 	focus-ring {
 		width 2
 		active-color "#ffffff"
