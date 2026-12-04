@@ -246,7 +246,7 @@ binds {
 	// Expel the bottom window from the focused column to the right.
 	Mod+Period { expel-window-from-column; }
 
-	Print       hotkey-overlay-title="Screenshot"			{ screenshot; }
+	Print       hotkey-overlay-title="Screenshot"			{ spawn-sh "noctalia msg screenshot-region"; }
 	Ctrl+Print  hotkey-overlay-title="Screenshot entire screen" 	{ screenshot-screen; }
 	Alt+Print   hotkey-overlay-title="Screenshot window" 		{ screenshot-window; }
 

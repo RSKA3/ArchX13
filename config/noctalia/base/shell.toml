@@ -13,3 +13,7 @@ prefix = ""
 [shell.panel]
 launcher_placement = "attached"
 clipboard_placement = "attached"
+polkit_placement = "attached"
+
+[shell.screenshot]
+confirm_region = true
