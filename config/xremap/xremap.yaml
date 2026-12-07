@@ -1,19 +1,24 @@
-keymap:
-  - name: Helium Browser Remaps
-    application:
-      only: [helium]
-    remap:
-      C-j: C-PageUp
-      C-semicolon: C-PageDown
-      C-A-j: A-Left
-      C-A-semicolon: A-Right
+keypress_delay_ms: 10
 
-  - name: Helium Browser Remaps
+keymap:
+  - name: Firefox vertical tabs and history
     application:
       only: [firefox]
     remap:
-      C-l: C-PageUp
       C-k: C-PageDown
+      C-l: C-PageUp
+      C-j: A-Left
+      C-semicolon: A-Right
+      Alt_L-C-Shift-j: C-Shift-Left
+      Alt_L-C-Shift-semicolon: C-Shift-Right
+      Alt_L-C-j: C-Left
+      Alt_L-C-semicolon: C-Right
+      Alt_L--dot: C-End
+      Alt_L-j: Left
+      Alt_L-k: Down
+      Alt_L-l: Up
+      Alt_L-semicolon: Right
+      Alt_L-ot: End
 
   - name: Movement Remaps
     application:
