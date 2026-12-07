@@ -1,15 +1,18 @@
 [bar.default]
-background_opacity = 0.9
+capsule = true
+capsule_opacity = 0.0
+capsule_padding = 0.0
+scale = 1.05
 center = [ "media" ]
 end = [ "clipboard", "network", "bluetooth", "battery", "clock" ]
-show_on_workspace_switch = false
 start = [ "launcher", "workspaces" ]
+show_on_workspace_switch = false
+background_opacity = 0.9
 margin_ends = 100 
 thickness = 32
 
 [widget.launcher]
 glyph = "navigation-filled"
-scale = 1.10
 
 [widget.media]
 hide_when_no_media = true
@@ -23,25 +26,12 @@ scroll_left = "media previous"
 scroll_right = "media next"
 scroll_up = "volume-down"
 
-[widget.clipboard]
-scale = 1.05
-
-[widget.bluetooth]
-scale = 1.10
-
 [widget.network]
-scale = 1.15
 show_label = false
-vpn_status = "hidden"
+vpn_status = "both"
 
-# Fix size and placement
 [widget.battery]
-capsule = true
-capsule_opacity = 0.0
-capsule_padding = 0
-scale = 1.3
 show_label = true
-font_scale = 0.83
 peek = true
 
 [widget.workspaces]

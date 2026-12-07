@@ -1,4 +1,5 @@
 [shell]
+polkit_agent = true
 app_icon_color = "primary"
 font_family = "JetBrainsMono Nerd Font"
 
@@ -17,3 +18,5 @@ polkit_placement = "attached"
 
 [shell.screenshot]
 confirm_region = true
+remember_last_region = true
+save_to_file = false
