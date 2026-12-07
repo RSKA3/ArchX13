@@ -1,0 +1,14 @@
+schema_version = 1
+
+[browser]
+typing_mode = "typeahead"
+
+[browser.keybinds]
+quit 		= []
+close_tab 	= ["Ctrl+Q"]
+move_left  	= ["Ctrl+J"]
+search 		= ["Ctrl+F"]
+move_right 	= ["Ctrl+Odiaeresis"] 
+move_down 	= ["Ctrl+K"] 
+edit_location 	= []
+move_up    	= ["Ctrl+L"] 
