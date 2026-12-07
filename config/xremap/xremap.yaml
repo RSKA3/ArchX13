@@ -13,12 +13,12 @@ keymap:
       Alt_L-C-Shift-semicolon: C-Shift-Right
       Alt_L-C-j: C-Left
       Alt_L-C-semicolon: C-Right
-      Alt_L--dot: C-End
+      Alt_L-C-dot: C-End
       Alt_L-j: Left
       Alt_L-k: Down
       Alt_L-l: Up
       Alt_L-semicolon: Right
-      Alt_L-ot: End
+      Alt_L-C-dot: End
 
   - name: Movement Remaps
     application:

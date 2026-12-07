@@ -5,7 +5,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-content"
 
 [theme.templates]
-builtin_ids = [ "btop", "qt", "gtk3", "gtk4", "ghostty", "niri" ]
+builtin_ids = [ "luciole", "btop", "qt", "gtk3", "gtk4", "ghostty", "niri" ]
 community_ids = [ "opencode",  "pywalfox", "telegram", "vscode", "lazygit", "yazi", "obs", "speedcrunch" ]
 
 [backdrop]
