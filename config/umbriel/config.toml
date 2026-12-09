@@ -313,3 +313,6 @@ blur_optimized = false
 
 # Hotkey cheatsheet
 "Mod+H" = { action = "cheatsheet-toggle", repeat = false }
+
+[include.optional]
+files = ["noctalia.toml"]
