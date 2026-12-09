@@ -162,7 +162,6 @@ binds {
 	Mod+S		hotkey-overlay-title="Open LocalSend"				{ spawn-sh "flatpak run --branch=stable --arch=x86_64 --command=localsend --file-forwarding org.localsend.localsend_app"; }
 	Mod+B 		hotkey-overlay-title="Open a browser: Helium" 			{ spawn "firefox"; }
 	Mod+G		hotkey-overlay-title="Open an AI: Gemini"			{ spawn-sh "~/ArchX13/scripts/firefox-new-tab-or-window https://gemini.google.com/"; } // "/opt/helium-browser-bin/helium-wrapper --profile-directory=Default --app-id=gdfaincndogidkdcdkhapmbffkckdkhn"; }
-	Mod+M		hotkey-overlay-title="Open music player: Gapless"		{ spawn-sh "flatpak run --branch=stable --arch=x86_64 --command=g4music --file-forwarding com.github.neithern.g4music"; }
 	Mod+Y		hotkey-overlay-title="Open file browser: Yazi"			{ spawn-sh "ghostty -e yazi"; }
 	Mod+P		hotkey-overlay-title="Open password manager: Proton-pass"	{ spawn-sh "proton-pass"; }
 	Mod+A		hotkey-overlay-title="Open 2FA: authenticator"			{ spawn-sh "authenticator"; } // env WEBKIT_DISABLE_DMABUF_RENDERER=1 proton-authenticator"; }
