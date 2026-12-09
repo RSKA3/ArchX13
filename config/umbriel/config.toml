@@ -1,49 +1,23 @@
-# Umbriel configuration ported from the ArchX13 niri config.
-#
-# Source: ~/ArchX13-real/config/niri/config.kdl
-# Validate changes with: umbriel config validate
-#
-# niri options without a direct Umbriel equivalent are noted inline.
+[include]
+files = [
+	"monitors.toml"
+]
 
-# ==============================================================================
-# Session
+[include.optional]
+files = ["noctalia.toml"]
 
 [general]
 # niri: spawn-sh-at-startup xremap + spawn-at-startup noctalia
 autostart = [
-  "/usr/bin/xremap $HOME/.config/xremap/config.yml",
+  "/usr/bin/xremap ~/.config/xremap/config.yml",
   "noctalia",
 ]
-# niri: hotkey-overlay { skip-at-startup }
+# skip key cheatsheet on launch
 show_cheatsheet = false
 
 [environment]
-# niri: environment { GTK_USE_PORTAL "1" }
+# Ask to use gtk portal
 GTK_USE_PORTAL = "1"
-
-# ==============================================================================
-# Outputs
-# Ported from niri monitors/pc.kdl. The live niri setup symlinks monitors.kdl
-# to this machine's monitor file.
-
-[output."Acer Technologies XV272U KV 90450F5244203"]
-mode = "2560x1440@143.912"
-scale = 1.0
-position = [0, 0]
-
-[output."HP Inc. HP Z27n G2 6CM8041BBC"]
-mode = "2560x1440@74.971"
-scale = 1.0
-position = [2560, 0]
-
-# Laptop alternative from niri monitors/laptop.kdl:
-# [output.eDP-1]
-# mode = "1920x1080@60.033"
-# scale = 1.0
-# position = [192, 1080]
-
-# ==============================================================================
-# Input
 
 [input.cursor]
 theme = "Bibata-Modern-Ice"
@@ -69,38 +43,11 @@ center_focused = "never"
 default_extent_fraction = 0.5
 
 [appearance]
-# niri: prefer-no-csd
 prefer_no_csd = true
-# niri: window-rule { geometry-corner-radius 12; clip-to-geometry true }
-corner_radius = 12
-# niri draws a focus ring rather than a border. Keep a 2px border for the
-# focused window and make the unfocused border transparent (see colors.border).
-border_width = 2
-outer_border_width = 0
-
-[appearance.shadow]
-# niri does not draw window shadows.
-enabled = false
 
 [appearance.blur]
-# niri: blur { passes 3; offset 3.0; noise 0.02; saturation 1.0 }
-passes = 3
-radius = 3
-noise = 0.02
-saturation = 1.0
-
-[colors]
-# niri: background-color "00000020"
-backdrop = "#00000020"
-
-[colors.border]
-# niri focus-ring active-color, with no visible ring on unfocused windows.
-focused = "#FFFFFF"
-unfocused = "#00000000"
-
-# Blur the wallpaper behind the overview, matching the niri overview trick.
-[overview]
-background_blur = true
+# Enables us to see blurred windows behind other blurred windows
+optimized = false
 
 # ==============================================================================
 # Window rules
@@ -150,7 +97,7 @@ match.app_id = [
   '^com\.belmoussaoui\.Authenticator$',
   '^org\.gnome\.Decibels$',
   '^dev\.noctalia\.luciole$',
-  '^io\.missioncenter\.MissionCenter$',
+  '^org\.speedcrunch\.SpeedCrunch$',
 ]
 opacity = 0.85
 blur = true
@@ -200,12 +147,6 @@ blur = true
 blur_ignore_alpha = 0.4
 blur_popups = true
 
-# Panels, the dock, notifications and OSDs open over windows, so blur the live
-# content behind them instead of the cached wallpaper.
-[[layer_rule]]
-match.namespace = '^noctalia-(notification|dock|panel|attached-panel|osd)$'
-blur_optimized = false
-
 # niri layer-rule { match namespace="^noctalia-backdrop"; place-within-backdrop true }
 # Umbriel's overview handles its own backdrop; no equivalent placement rule is
 # needed.
@@ -223,10 +164,7 @@ blur_optimized = false
 "Mod+S" = { action = "spawn flatpak run --branch=stable --arch=x86_64 --command=localsend --file-forwarding org.localsend.localsend_app", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+G" = { action = "spawn ~/ArchX13/scripts/firefox-new-tab-or-window https://gemini.google.com/", repeat = false }
-"Mod+M" = { action = "spawn flatpak run --branch=stable --arch=x86_64 --command=g4music --file-forwarding com.github.neithern.g4music", repeat = false }
 "Mod+Y" = { action = "spawn ghostty -e yazi", repeat = false }
-"Mod+P" = { action = "spawn proton-pass", repeat = false }
-"Mod+A" = { action = "spawn authenticator", repeat = false }
 "Mod+D" = { action = "spawn noctalia msg panel-open launcher", repeat = false }
 "Mod+Escape" = { action = "spawn noctalia msg panel-open session", repeat = false }
 "Mod+Return" = "workspace-set-layout toggle scrolling stacking"
@@ -249,6 +187,10 @@ blur_optimized = false
 # Overview and window state
 "Mod+O" = { action = "overview-toggle", repeat = false }
 "Mod+Q" = { action = "window-close", repeat = false }
+
+# Alt tabbing
+"Mod+Tab" = "spawn noctalia msg window-switcher hold"
+"Mod+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
 
 # Focus
 "Mod+Left" = "window-focus-left"
@@ -313,6 +255,3 @@ blur_optimized = false
 
 # Hotkey cheatsheet
 "Mod+H" = { action = "cheatsheet-toggle", repeat = false }
-
-[include.optional]
-files = ["noctalia.toml"]
