@@ -1,0 +1,59 @@
+# Force windows with no title bar to have one 
+[[window_rule]]
+match.layout = "stacking"
+match.app_id = [
+	'^com\.mitchellh\.ghostty$',
+	'^org\.localsend\.localsend_app$',
+	'^org\.speedcrunch\.SpeedCrunch$',
+]
+title_bar = "forced"
+
+# Blurring 
+[[window_rule]]
+match.app_id = [
+  '^com\.mitchellh\.ghostty$',
+  '^org\.localsend\.localsend_app$',
+  '^com\.belmoussaoui\.Authenticator$',
+  '^org\.gnome\.Decibels$',
+  '^dev\.noctalia\.luciole$',
+  '^org\.speedcrunch\.SpeedCrunch$',
+]
+opacity = 0.85
+blur = true
+
+# Title-specific entries from the niri blur rule.
+[[window_rule]]
+match.app_id = '^org\.gnome\.Papers$'
+match.title = '^Document Viewer$'
+opacity = 0.85
+blur = true
+
+[[window_rule]]
+match.app_id = '^org\.gnome\.Loupe$'
+match.title = '^Image Viewer$'
+opacity = 0.85
+blur = true
+
+[[window_rule]]
+match.app_id = '^dev\.noctalia\.Noctalia$'
+match.title = '^Noctalia Settings$'
+opacity = 0.85
+blur = true
+
+# Window sizing.
+[[window_rule]]
+match.app_id = '^org\.gnome\.Decibels$'
+default_floating = true
+default_floating_size_px = { width = 500, height = 260 }
+default_position = { x = 50, y = 50, anchor = "top_right" }
+
+# Floating utilities: LocalSend, Authenticator, SpeedCrunch.
+[[window_rule]]
+match.app_id = [
+  '^org\.localsend\.localsend_app$',
+  '^com\.belmoussaoui\.Authenticator$',
+  '^org\.speedcrunch\.SpeedCrunch$',
+]
+default_floating = true
+default_floating_size_px = { width = 400, height = 500 }
+default_position = { x = 50, y = 50, anchor = "top_right" }

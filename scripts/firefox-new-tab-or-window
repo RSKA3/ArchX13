@@ -3,7 +3,7 @@
 
 url="$1"
 
-if niri msg focused-window | grep -qiE 'App ID: "(org\.mozilla\.)?firefox'; then
+if umbriel focused-window | grep -qiE '\*firefox'; then
     firefox --new-tab "$url"
 else
     firefox --new-window "$url"
