@@ -1,0 +1,13 @@
+[Desktop Entry]
+Name=Stremio
+Comment=Freedom To Stream
+Icon=com.stremio.Stremio
+Categories=Utility;AudioVideo;Video;Player;
+Keywords=Stremio;Media;Play;
+Type=Application
+Exec=/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=stremio --file-forwarding com.stremio.Stremio --no-window-decorations @@u %u @@
+MimeType=x-scheme-handler/stremio;
+Terminal=false
+StartupNotify=true
+DBusActivatable=true
+X-Flatpak=com.stremio.Stremio
