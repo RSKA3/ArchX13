@@ -8,9 +8,9 @@ files = [
 files = ["noctalia.toml"]
 
 [general]
-# niri: spawn-sh-at-startup xremap + spawn-at-startup noctalia
+# niri: xremap + spawn-at-startup noctalia
 autostart = [
-  "/usr/bin/xremap ~/.config/xremap/config.yml",
+  "~/ArchX13/scripts/keyd/keyd-application-mapper",
   "noctalia",
 ]
 # skip key cheatsheet on launch
