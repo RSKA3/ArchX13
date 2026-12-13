@@ -5,6 +5,7 @@ match.app_id = [
 	'^com\.mitchellh\.ghostty$',
 	'^org\.localsend\.localsend_app$',
 	'^org\.speedcrunch\.SpeedCrunch$',
+	'^com\.stremio\.Stremio$',
 ]
 title_bar = "forced"
 
