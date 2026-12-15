@@ -49,6 +49,7 @@ buttons = ["close"]
 [appearance.blur]
 # Enables us to see blurred windows behind other blurred windows
 optimized = false
+client_requests = false
 
 # ==============================================================================
 # Window rules
@@ -68,16 +69,6 @@ block_capture = true
 match.app_id = '^com\.github\.johnfactotum\.Foliate$'
 match.title = '^Foliate$'
 opacity = 0.85
-blur = true
-
-# Browsers.
-[[window_rule]]
-match.app_id = [
-  '^helium$',
-  '^firefox$',
-  '^chrome-(.+?)-Default$',
-]
-opacity = 0.90
 blur = true
 
 # ==============================================================================

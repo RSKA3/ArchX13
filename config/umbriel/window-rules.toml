@@ -12,15 +12,28 @@ title_bar = "forced"
 # Blurring 
 [[window_rule]]
 match.app_id = [
-  '^com\.mitchellh\.ghostty$',
-  '^org\.localsend\.localsend_app$',
-  '^com\.belmoussaoui\.Authenticator$',
-  '^org\.gnome\.Decibels$',
-  '^dev\.noctalia\.luciole$',
-  '^org\.speedcrunch\.SpeedCrunch$',
+	'^com\.mitchellh\.ghostty$',
+	'^org\.localsend\.localsend_app$',
+	'^org\.gnome\.Decibels$',
+	'^dev\.noctalia\.luciole$',
+	'^org\.speedcrunch\.SpeedCrunch$',
+	'^dev\.zed\.Zed$',
 ]
 opacity = 0.85
 blur = true
+
+# Browsers.
+[[window_rule]]
+match.app_id = [
+  '^firefox$',
+]
+opacity = 0.90
+blur = true
+
+[[window_rule]]
+match.app_id = ['^dev\.zed\.Zed$']
+blur = true
+opacity = 0.95
 
 # Title-specific entries from the niri blur rule.
 [[window_rule]]
