@@ -1,7 +1,7 @@
 # ArchX13
-Documentation for my Thinkpad X13 Gen 1 running Arch Linux.
 
-The same setup is also being ran on an older gaming PC.
+Originally documentation for my Thinkpad X13 Gen 1 running Arch Linux.
+Now just a repo for my machines.
 
 **Table of Contents**
 - [Technical information](#technical-information)
@@ -30,10 +30,10 @@ The same setup is also being ran on an older gaming PC.
 
 | Component | Thinkpad | PC |
 | :--- | :--- | :--- |
-| **CPU** | i7-10710U @ 1.10GHz | Ryzen 5 1600 |
+| **CPU** | AMD Ryzen 7 PRO 4750U (16) @ 1.70 GHz | Ryzen 5 1600 |
 | **GPU** | *Integrated* | NVIDIA GTX 1060 (6 GB) |
 | **RAM** | 16 GB (2x 8 GB Micron DDR4 SODIMM @ 2667 MHz / rated 3200 MHz) | 2x4 GB DDR4 + 1x8 GB DDR4 |
-| **MEMORY** | 256GB NVMe (Intel SSDPEKKF256G8L) | 512 GB SDA |
+| **MEMORY** | 256GB NVMe | 512 GB SDA |
 
 ### Filesystem
 
@@ -48,7 +48,7 @@ nvme0n1
 
 I have chosen **btrfs** as my filesystem because it supports snapshots, being able to roll back the system is important since Arch is a rolling release distro. 
 
-I use the **zstd** compression algorithm with the level set to 1 on my laptop because I have fast nvme memory and I don't want the CPU limiting my read and write speed. While on my PC I have it set to 3 which is the default.
+I use the **zstd** compression algorithm with the level set to 1 on my laptop because I have fast nvme memory and I don't want the CPU limiting my read and write speed. While on my PC I have it set to the default, 3.
 
 As an additional flag I have **noatime** because it conflicts with btrfs' Copy-on-Write. 
 
@@ -150,10 +150,6 @@ Both GRUB and the kernel have been signed:
 
 linux linux-firmware amd-ucode
 
-#### Thinkpad
-
-sof-firmware
-
 #### PC
 
 Since NVIDIA doesn't support open source drivers the package nvidia-580xx-utils has been downloaded though the AUR.
@@ -172,15 +168,11 @@ pipewire pipewire-pulse pipewire-audio pipewire-jack pipewire-alsa
 
 ### Networking
 
-**NetworkManager** is being used with **iwd** as the backend.
+**NetworkManager** is being used with **wpa_supplicant** as the backend.
 
 **systemd-resolved** is being used as the DNS-resolver.
 
 The firewall is set up with **ufw**.
-
-#### eduroam
-
-When using iwd as the backend for NetworkManager you need to follow [these](https://wiki.archlinux.org/title/Iwd#eduroam) instructions.
 
 #### VPN
 
@@ -273,8 +265,6 @@ Additionally I have installed noto-fonts for maximum compatibility:
 
 ## Programs
 
-TODO: Reflector here or in services?
-
 paccache.timer service has been enabled to clean up pacman cache and leave only 3 most recent versions (the default).
 
 The Arch User Repository (AUR) has been enabled by installing [Yet another Yogurt](https://github.com/jguer/yay#binary) (yay). 
@@ -288,8 +278,6 @@ The source of the packages are decided on the criteria:
 2. AUR if officially published there OR requires extensive permissions.
 
 3. Flatpak if officially published there.
-
-4. AUR or Flatpak if not officially published.
 
 ### System
 
@@ -308,6 +296,7 @@ Login manager.
 ---
 
 #### Niri
+
 Scrollable-tiling compositor.
 
 | Attribute | Details |
@@ -317,7 +306,17 @@ Scrollable-tiling compositor.
 
 ---
 
+#### Umbriel
+
+Wayland compositor with different tiling modes.
+
+| Attribute | Details |
+| :--- | :--- |
+| **Source** | `Extra/umbriel` |
+| **Config Path** | `~/.config/umbriel/config.kdl` |
+
 #### Noctalia
+
 Desktop shell.
 
 | Attribute | Details |
