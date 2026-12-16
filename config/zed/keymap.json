@@ -1,0 +1,99 @@
+// Zed keymap
+//
+// For information on binding keys, see the Zed
+// documentation: https://zed.dev/docs/key-bindings
+//
+// To see the default key bindings run `zed: open default keymap`
+// from the command palette.
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      // "shift shift": "file_finder::Toggle"
+    },
+  },
+  {
+    "context": "Editor && vim_mode == insert",
+    "bindings": {
+      // "j k": "vim::NormalBefore"
+    },
+  },
+  {
+    "context": "VimControl && vim_mode == helix_normal && !menu && !BufferSearchBar",
+    "bindings": {
+      "k": [
+        "vim::Down",
+        {
+          "display_lines": true
+        }
+      ]
+    }
+  },
+  {
+    "context": "VimControl && vim_mode == helix_normal && !menu && !BufferSearchBar",
+    "unbind": {
+      "j": [
+        "vim::Down",
+        {
+          "display_lines": true
+        }
+      ]
+    }
+  },
+  {
+    "context": "VimControl && vim_mode == helix_normal && !menu && !BufferSearchBar",
+    "bindings": {
+      "l": [
+        "vim::Up",
+        {
+          "display_lines": true
+        }
+      ]
+    }
+  },
+  {
+    "context": "VimControl && vim_mode == helix_normal && !menu && !BufferSearchBar",
+    "unbind": {
+      "k": [
+        "vim::Up",
+        {
+          "display_lines": true
+        }
+      ]
+    }
+  },
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      ";": "vim::Right"
+    }
+  },
+  {
+    "context": "VimControl && !menu && !BufferSearchBar",
+    "bindings": {
+      "j": ["vim::Left", { "display_lines": true }],
+      "k": ["vim::Down", { "display_lines": true }],
+      "l": ["vim::Up", { "display_lines": true }],
+      "ö": ["vim::Right", { "display_lines": true }]
+    }
+  },
+
+  {
+    "context": "VimControl && !menu",
+    "unbind": {
+      "l": "vim::Right"
+    }
+  },
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "j": "vim::Left"
+    }
+  },
+  {
+    "context": "VimControl && !menu",
+    "unbind": {
+      "h": "vim::Left"
+    }
+  }
+]
